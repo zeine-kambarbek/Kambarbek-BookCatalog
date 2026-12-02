@@ -70,6 +70,16 @@
 
             <p class="books-count" id="books-count" aria-live="polite"></p>
 
+            <div class="books-loading" id="books-loading" role="status" aria-live="polite" hidden>
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Loading books...</span>
+            </div>
+
+            <div class="books-error" id="books-error" role="alert" hidden>
+                <p id="books-error-text">Unable to load books.</p>
+                <button class="btn retry-button" id="retry-search" type="button">Try again</button>
+            </div>
+
             <div class="cards" id="books-list"></div>
             <p class="books-empty" id="books-empty" hidden>No books found. Try another search.</p>
         </section>

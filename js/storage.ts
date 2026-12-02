@@ -1,7 +1,7 @@
 import type { Book, Theme } from './types';
 import { isBookArray, isTheme } from './types';
 
-const BOOKS_KEY = 'bookCatalog:books';
+const BOOKS_KEY = 'bookCatalog:customBooks';
 const THEME_KEY = 'bookCatalog:theme';
 
 export function loadFromStorage<T>(key: string, fallback: T, isValid: (value: unknown) => value is T): T {

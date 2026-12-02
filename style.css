@@ -587,3 +587,62 @@ a {
     color: var(--muted);
     font-size: 14px;
 }
+
+/* API request states */
+.books-loading,
+.books-error {
+    max-width: 1000px;
+    margin: 24px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.books-loading[hidden],
+.books-error[hidden] {
+    display: none;
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: books-spin 0.8s linear infinite;
+}
+
+@keyframes books-spin {
+    to { transform: rotate(360deg); }
+}
+
+.books-error {
+    flex-direction: column;
+    color: var(--error);
+}
+
+.books-error p {
+    margin: 0;
+}
+
+.retry-button {
+    margin-top: 4px;
+}
+
+.card-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--soft-pink);
+    font-size: 48px;
+}
+
+.card-category {
+    margin: 12px 0 0;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
