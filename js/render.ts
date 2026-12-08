@@ -11,15 +11,17 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
     return element;
 }
 
-function formatPrice(price: number): string {
-    return `$${price.toFixed(2)}`;
-}
-
 function createCover(book: Book): HTMLImageElement | HTMLDivElement {
     if (book.image) {
         const image = createElement('img', 'card-image');
         image.src = book.image;
         image.alt = `${book.title} cover`;
+        image.loading = 'lazy';
+        image.onerror = (): void => {
+            const placeholder = createElement('div', 'card-image card-image-placeholder', '📖');
+            placeholder.setAttribute('aria-hidden', 'true');
+            image.replaceWith(placeholder);
+        };
         return image;
     }
 
@@ -33,13 +35,16 @@ export function createBookCard(book: Book): HTMLElement {
     const button = createElement('button', 'card-button', 'Add to Cart');
     button.type = 'button';
 
+    const details = createElement('p', 'card-description', book.description);
+    const price = createElement('p', 'card-price', book.price > 0 ? `$${book.price.toFixed(2)}` : 'Price not listed');
+
     card.append(
         createCover(book),
         createElement('p', 'card-category', book.category),
         createElement('h3', 'card-title', book.title),
         createElement('p', 'card-author', `by ${book.author}`),
-        createElement('p', 'card-description', book.description),
-        createElement('p', 'card-price', formatPrice(book.price)),
+        details,
+        price,
         button
     );
     return card;

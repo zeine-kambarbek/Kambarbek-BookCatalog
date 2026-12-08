@@ -10,22 +10,28 @@ function getElement<T extends HTMLElement>(selector: string): T {
 export function filterBooks(books: Book[], { query, category }: BookFilters): Book[] {
     const normalizedQuery = query.trim().toLowerCase();
     return books.filter((book: Book): boolean => {
-        const matchesTitle = book.title.toLowerCase().includes(normalizedQuery);
+        const matchesTitle = book.title.toLowerCase().includes(normalizedQuery)
+            || book.author.toLowerCase().includes(normalizedQuery);
         const matchesCategory = category === 'all' || book.category === category;
         return matchesTitle && matchesCategory;
     });
 }
 
-export function initFilters(onChange: () => void): () => BookFilters {
+export function initFilters(
+    onSearch: (query: string) => void,
+    onCategoryChange: () => void
+): () => BookFilters {
     const searchInput = getElement<HTMLInputElement>('#search');
     const categorySelect = getElement<HTMLSelectElement>('#category-filter');
     const filters: BookFilters = { query: '', category: 'all' };
+    let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
     CATEGORIES.forEach((category) => categorySelect.add(new Option(category, category)));
 
     searchInput.addEventListener('input', (): void => {
         filters.query = searchInput.value;
-        onChange();
+        if (debounceTimer !== undefined) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => onSearch(filters.query.trim()), 400);
     });
 
     categorySelect.addEventListener('change', (): void => {
@@ -35,7 +41,7 @@ export function initFilters(onChange: () => void): () => BookFilters {
             : CATEGORIES.includes(selectedCategory as BookCategory)
                 ? selectedCategory as BookCategory
                 : 'all';
-        onChange();
+        onCategoryChange();
     });
 
     return (): BookFilters => ({ ...filters });
